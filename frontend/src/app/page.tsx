@@ -20,6 +20,7 @@ import CartDrawer from "@/components/CartDrawer";
 import JacketCard from "@/components/JacketCard";
 import JacketModal from "@/components/JacketModal";
 import ProgressiveImage from "@/components/ProgressiveImage";
+import MobileBottomNav from "@/components/MobileBottomNav";
 import { getOptimizedImageUrl } from "@/lib/imageOptimizer";
 import { useStore } from "@/context/StoreContext";
 import { apiFetch, trackEvent } from "@/lib/api";
@@ -44,8 +45,14 @@ export default function StorefrontPage() {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("newest");
+  const [visibleCount, setVisibleCount] = useState<number>(6);
   const [selectedJacket, setSelectedJacket] = useState<Jacket | null>(null);
   const [craftSlideIdx, setCraftSlideIdx] = useState(0);
+
+  // Reset visible count cleanly whenever user filters by category or searches
+  useEffect(() => {
+    setVisibleCount(typeof window !== "undefined" && window.innerWidth >= 1024 ? 8 : 6);
+  }, [selectedCategory, search]);
 
   const craftSlides = useMemo(() => {
     try {
@@ -374,8 +381,8 @@ export default function StorefrontPage() {
             </div>
           </div>
 
-          {/* Clean Underline Category Tabs */}
-          <div className="flex items-center gap-6 overflow-x-auto border-b border-neutral-200 pb-3">
+          {/* Clean Sticky Underline Category Tabs */}
+          <div className="sticky top-[80px] sm:top-[96px] z-20 bg-white/95 backdrop-blur-md -mx-4 px-4 sm:mx-0 sm:px-0 pt-2 pb-3 border-b border-neutral-200 flex items-center gap-6 overflow-x-auto">
             <button
               onClick={() => setSelectedCategory("all")}
               className={`text-xs sm:text-sm font-extrabold tracking-wide uppercase shrink-0 pb-2 -mb-[13px] border-b-2 transition cursor-pointer ${
@@ -428,14 +435,51 @@ export default function StorefrontPage() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12">
-            {filteredJackets.map((jacket) => (
-              <JacketCard
-                key={jacket.id}
-                jacket={jacket}
-                onOpenDetail={(j) => setSelectedJacket(j)}
-              />
-            ))}
+          <div className="space-y-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12">
+              {filteredJackets.slice(0, visibleCount).map((jacket) => (
+                <JacketCard
+                  key={jacket.id}
+                  jacket={jacket}
+                  onOpenDetail={(j) => setSelectedJacket(j)}
+                />
+              ))}
+            </div>
+
+            {/* Smart Progressive Load More Controls */}
+            {filteredJackets.length > visibleCount ? (
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 6)}
+                  className="px-8 py-4 rounded-full bg-[#0a0a0a] hover:bg-neutral-800 text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase transition cursor-pointer shadow-lg"
+                >
+                  {isAr
+                    ? `عرض المزيد من الموديلات (باقي ${filteredJackets.length - visibleCount})`
+                    : `LOAD MORE (${filteredJackets.length - visibleCount} REMAINING)`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(filteredJackets.length)}
+                  className="px-6 py-4 rounded-full border border-neutral-300 hover:border-black text-black font-bold text-xs sm:text-sm tracking-wider uppercase transition cursor-pointer"
+                >
+                  {isAr ? `عرض الكل (${filteredJackets.length})` : `SHOW ALL (${filteredJackets.length})`}
+                </button>
+              </div>
+            ) : filteredJackets.length > 8 ? (
+              <div className="flex justify-center pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setVisibleCount(6);
+                    document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="px-6 py-3 rounded-full border border-neutral-300 hover:border-black text-neutral-700 hover:text-black font-bold text-xs tracking-wider uppercase transition cursor-pointer"
+                >
+                  {isAr ? "عرض أقل ↑" : "SHOW LESS ↑"}
+                </button>
+              </div>
+            ) : null}
           </div>
         )}
       </main>
@@ -647,9 +691,9 @@ export default function StorefrontPage() {
         </div>
       </section>
 
-      {/* Floating Bag Bar when items exist */}
+      {/* Floating Bag Bar on Desktop when items exist */}
       {totalSeries > 0 && (
-        <div className="fixed bottom-6 end-6 z-30">
+        <div className="hidden md:block fixed bottom-6 end-6 z-30">
           <button
             onClick={() => setCartOpen(true)}
             className="flex items-center gap-3.5 px-6 py-4 rounded-full bg-[#0a0a0a] hover:bg-neutral-800 text-white shadow-2xl border border-white/15 cursor-pointer transition hover:scale-105"
@@ -668,7 +712,7 @@ export default function StorefrontPage() {
       )}
 
       {/* 7. Luxury Monochrome Editorial Footer */}
-      <footer className="bg-[#0a0a0a] text-white border-t border-white/10">
+      <footer className="bg-[#0a0a0a] text-white border-t border-white/10 pb-16 md:pb-0">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-16 grid grid-cols-1 md:grid-cols-3 gap-10">
           <div className="space-y-4">
             {settings.logoUrl ? (
@@ -780,6 +824,13 @@ export default function StorefrontPage() {
           {isAr ? "جميع الحقوق محفوظة" : "ALL RIGHTS RESERVED"}.
         </div>
       </footer>
+
+      {/* App-Style Mobile Bottom Navigation */}
+      <MobileBottomNav
+        categories={categories}
+        selectedCategory={selectedCategory}
+        onSelectCategory={handleSelectCategoryCard}
+      />
     </div>
   );
 }
