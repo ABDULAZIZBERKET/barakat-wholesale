@@ -8,22 +8,19 @@ const OG_IMAGE =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: "ملبوسات بركات",
   title: {
-    default: "ملبوسات بركات | Barakat Wholesale — جاكيتات شتوية بالجملة (محير، وسط، ولادي)",
+    default: "ملبوسات بركات — جاكيتات شتوية فاخرة للبيع بالجملة",
     template: "%s | ملبوسات بركات",
   },
   description:
-    "ملبوسات بركات (Barakat Wholesale) — الشركة الرائدة في تصنيع وبيع الجاكيتات الشتوية الفاخرة بالجملة (محير بناتي، محير صبياني، وسط بناتي، وسط صبياني، ولادي وب ب) بنظام السارية 16 قطعة مع أسعار مصنع وشحن دولي سريع.",
+    "ملبوسات بركات لبيع وتصدير الجاكيتات الشتوية الفاخرة بالجملة (محير بناتي، محير صبياني، وسط بناتي، وسط صبياني، ولادي) بنظام السارية 16 قطعة مع أسعار مصنع وشحن سريع لجميع الدول.",
   keywords: [
     "ملبوسات بركات",
     "شركة ملبوسات بركات",
     "بركات للألبسة",
     "بركات للجاكيتات",
     "بركات جملة",
-    "Barakat",
-    "Barakat Wholesale",
-    "Barakat Jackets",
-    "Barakat Winter Outerwear",
     "جاكيتات شتوية بالجملة",
     "بيع جاكيتات بالجملة",
     "جاكيتات أطفال بالجملة",
@@ -38,9 +35,6 @@ export const metadata: Metadata = {
     "مصنع جاكيتات شتوية",
     "تصدير جاكيتات شتوية",
     "ساريات جاكيتات 16 قطعة",
-    "wholesale winter jackets",
-    "kids winter jackets wholesale",
-    "wholesale outerwear turkey",
   ],
   alternates: {
     canonical: SITE_URL,
@@ -48,12 +42,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "ملبوسات بركات | Barakat Wholesale",
-    title: "ملبوسات بركات | جاكيتات شتوية فاخرة للبيع بالجملة",
+    siteName: "ملبوسات بركات",
+    title: "ملبوسات بركات — جاكيتات شتوية فاخرة للبيع بالجملة",
     description:
       "تشكيلة ملبوسات بركات الشتوية للبيع بالجملة — موديلات محير ووسط وولادي بنظام السارية 16 قطعة مع طلب مباشر عبر واتساب وشحن دولي.",
     locale: "ar_AR",
-    alternateLocale: ["en_US"],
     images: [
       {
         url: OG_IMAGE,
@@ -65,7 +58,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ملبوسات بركات | Barakat Wholesale",
+    title: "ملبوسات بركات — جاكيتات شتوية بالجملة",
     description: "جاكيتات شتوية فاخرة للبيع بالجملة — ساريات 16 قطعة مع شحن دولي",
     images: [OG_IMAGE],
   },
@@ -96,11 +89,20 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Explicit WebSite Schema so Google displays "ملبوسات بركات" as the official Site Name instead of "Vercel"
+  const webSiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "ملبوسات بركات",
+    alternateName: "شركة ملبوسات بركات للجملة",
+    url: SITE_URL,
+  };
+
   const storeJsonLd = {
     "@context": "https://schema.org",
     "@type": "ClothingStore",
     name: "ملبوسات بركات",
-    alternateName: ["Barakat", "Barakat Wholesale", "شركة بركات للألبسة الشتوية", "بركات جاكيتات جملة"],
+    alternateName: ["شركة ملبوسات بركات", "بركات للألبسة الشتوية", "بركات جاكيتات جملة"],
     url: SITE_URL,
     image: OG_IMAGE,
     description:
@@ -132,7 +134,7 @@ export default function RootLayout({
         name: "ما هي ملبوسات بركات وما هي منتجاتها؟",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "ملبوسات بركات (Barakat Wholesale) متخصصة في تصنيع وبيع الجاكيتات الشتوية الفاخرة بالجملة لمختلف الأعمار: محير بناتي، محير صبياني، وسط بناتي، وسط صبياني، وب ب ولادي وبناتي.",
+          text: "ملبوسات بركات متخصصة في تصنيع وبيع الجاكيتات الشتوية الفاخرة بالجملة لمختلف الأعمار: محير بناتي، محير صبياني، وسط بناتي، وسط صبياني، وب ب ولادي وبناتي.",
         },
       },
       {
@@ -170,6 +172,10 @@ export default function RootLayout({
         <link
           href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
         />
         <script
           type="application/ld+json"

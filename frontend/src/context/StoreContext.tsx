@@ -130,7 +130,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }
     link.href = iconHref;
 
-    document.title = `${settings.brandNameAr} | ${settings.brandNameEn}`;
+    document.title = lang === "ar" ? `${settings.brandNameAr} — جاكيتات شتوية بالجملة` : `${settings.brandNameEn} — Wholesale Winter Jackets`;
   }, [settings.logoUrl, settings.brandNameAr, settings.brandNameEn]);
 
   const setLang = (l: Lang) => setLangState(l);

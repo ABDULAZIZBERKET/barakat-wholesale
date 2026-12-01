@@ -660,7 +660,7 @@ export default function StorefrontPage() {
             {[
               {
                 qAr: "ما هي ملبوسات بركات وما هي الموديلات المتوفرة؟",
-                aAr: "ملبوسات بركات (Barakat Wholesale) متخصصة في الجاكيتات الشتوية الفاخرة للبيع بالجملة بجميع الفئات: محير بناتي، محير صبياني، وسط بناتي، وسط صبياني، وولادي (ب ب) بأحدث القصّات والخامات المقاومة للبرد.",
+                aAr: "ملبوسات بركات متخصصة في الجاكيتات الشتوية الفاخرة للبيع بالجملة بجميع الفئات: محير بناتي، محير صبياني، وسط بناتي، وسط صبياني، وولادي (ب ب) بأحدث القصّات والخامات المقاومة للبرد.",
                 qEn: "What does Barakat Wholesale specialize in?",
                 aEn: "Barakat Wholesale specializes in luxury winter jackets for wholesale buyers across all youth & kids segments with export-grade thermal fabrics.",
               },
