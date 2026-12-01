@@ -280,56 +280,59 @@ export default function StorefrontPage() {
         </section>
       )}
 
-      {/* 3. Trending / Most Requested Spotlight */}
+      {/* 3. Trending / Most Requested Spotlight (Compact Horizontal Swipe Carousel on Mobile) */}
       {trendingJackets.length > 0 && (
-        <section id="trending" className="bg-[#f5f4f0] py-16 sm:py-24 border-y border-neutral-200/80">
+        <section id="trending" className="bg-[#f5f4f0] py-10 sm:py-14 border-y border-neutral-200/80">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="flex items-end justify-between gap-4 mb-6">
               <div>
-                <div className="text-[11px] font-bold tracking-[0.25em] uppercase text-neutral-500">
+                <div className="text-[10px] font-bold tracking-[0.25em] uppercase text-neutral-500">
                   {isAr ? "اختيار التجار الأول" : "TOP WHOLESALE PICKS"}
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-black tracking-tight mt-1">
-                  {isAr ? "الأكثر طلباً هذا الموسم" : "MOST REQUESTED THIS SEASON"}
+                <h2 className="text-2xl sm:text-3xl font-black tracking-tight mt-0.5">
+                  {isAr ? "الأكثر طلباً هذا الموسم" : "MOST REQUESTED"}
                 </h2>
               </div>
-              <span className="text-xs font-bold text-neutral-500">
+              <span className="text-[11px] font-bold text-neutral-500 md:hidden">
+                {isAr ? "اسحب ←" : "Swipe →"}
+              </span>
+              <span className="hidden md:inline text-xs font-bold text-neutral-500">
                 {isAr ? "اضغط على أي موديل للمعاينة والطلب السريع" : "Click any model for quick preview"}
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="flex lg:grid lg:grid-cols-4 gap-3.5 sm:gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory pb-2 -mx-4 px-4 lg:mx-0 lg:px-0">
               {trendingJackets.map((jacket, i) => (
                 <motion.div
                   key={jacket.id}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: i * 0.08 }}
+                  transition={{ duration: 0.4, delay: i * 0.06 }}
                   onClick={() => {
                     trackEvent("JacketClick", jacket.id, `/trending/${jacket.modelCode}`);
                     setSelectedJacket(jacket);
                   }}
-                  className="group relative bg-white overflow-hidden cursor-pointer border border-neutral-200/70 hover:border-black transition-colors"
+                  className="group relative bg-white overflow-hidden cursor-pointer border border-neutral-200/70 hover:border-black transition-colors shrink-0 w-[62vw] sm:w-[240px] lg:w-auto snap-start"
                 >
-                  <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-neutral-100">
                     <div className="w-full h-full group-hover:scale-105 transition-transform duration-700">
                       <ProgressiveImage
                         src={jacket.images?.[0] || "https://via.placeholder.com/600"}
                         alt={jacket.nameEn}
-                        width={600}
+                        width={520}
                       />
                     </div>
-                    <div className="absolute top-3 start-3 bg-black text-white text-lg font-black w-10 h-10 flex items-center justify-center">
+                    <div className="absolute top-2.5 start-2.5 bg-black text-white text-xs sm:text-sm font-black w-8 h-8 flex items-center justify-center">
                       0{i + 1}
                     </div>
                   </div>
-                  <div className="p-4 flex items-center justify-between gap-2">
+                  <div className="p-3 sm:p-3.5 flex items-center justify-between gap-2">
                     <div className="min-w-0">
                       <div className="text-[10px] font-extrabold tracking-widest text-neutral-400">
                         {jacket.modelCode}
                       </div>
-                      <div className="font-bold text-sm text-black truncate mt-0.5">
+                      <div className="font-bold text-xs sm:text-sm text-black truncate mt-0.5">
                         {isAr ? jacket.nameAr : jacket.nameEn}
                       </div>
                     </div>
