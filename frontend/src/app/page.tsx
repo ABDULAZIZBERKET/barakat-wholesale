@@ -506,6 +506,56 @@ export default function StorefrontPage() {
         </div>
       </section>
 
+      {/* 6.5. SEO-Rich Wholesale FAQ Section */}
+      <section className="bg-[#f5f4f0] border-t border-neutral-200/80 py-16 sm:py-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8">
+          <div className="text-center mb-10 space-y-2">
+            <div className="text-[11px] font-bold tracking-[0.25em] uppercase text-neutral-400">
+              {isAr ? "أسئلة شائعة للتجار" : "WHOLESALE FAQ"}
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
+              {isAr ? `كل ما يهمك عن ${settings.brandNameAr} للجملة` : `EVERYTHING ABOUT ${settings.brandNameEn.toUpperCase()} WHOLESALE`}
+            </h2>
+          </div>
+
+          <div className="space-y-3">
+            {[
+              {
+                qAr: "ما هي ملبوسات بركات وما هي الموديلات المتوفرة؟",
+                aAr: "ملبوسات بركات (Barakat Wholesale) متخصصة في الجاكيتات الشتوية الفاخرة للبيع بالجملة بجميع الفئات: محير بناتي، محير صبياني، وسط بناتي، وسط صبياني، وولادي (ب ب) بأحدث القصّات والخامات المقاومة للبرد.",
+                qEn: "What does Barakat Wholesale specialize in?",
+                aEn: "Barakat Wholesale specializes in luxury winter jackets for wholesale buyers across all youth & kids segments with export-grade thermal fabrics.",
+              },
+              {
+                qAr: "كم قطعة تحتوي السارية الواحدة وما هي النمر المتوفرة؟",
+                aAr: `كل سارية تحتوي على ${settings.defaultPiecesPerSeries || 16} قطعة موزعة بنمر كاملة حسب القسم: الولادي (3 - 4 - 5 - 6)، الوسط (7 - 8 - 9 - 10)، والمحير (11 - 12 - 13 - 14).`,
+                qEn: "How many pieces are in one wholesale series?",
+                aEn: `Each wholesale series contains ${settings.defaultPiecesPerSeries || 16} pieces with full numeric size runs tailored to each category.`,
+              },
+              {
+                qAr: "هل يتوفر شحن دولي لطلبات الجملة؟",
+                aAr: "نعم، نوفر تجهيزاً وتغليفاً احترافياً وشحناً سريعاً لكافة الدول العربية والأوروبية. فقط اختر موديلاتك وأرسل السلة عبر واتساب للتأكيد الفوري.",
+                qEn: "Do you offer international wholesale shipping?",
+                aEn: "Yes, we arrange fast worldwide cargo shipping with secure export packing directly after confirming your order on WhatsApp.",
+              },
+            ].map((item, idx) => (
+              <details
+                key={idx}
+                className="group bg-white border border-neutral-200 p-5 cursor-pointer"
+              >
+                <summary className="font-extrabold text-sm sm:text-base text-black list-none flex items-center justify-between gap-4">
+                  <span>{isAr ? item.qAr : item.qEn}</span>
+                  <span className="text-xl font-light text-neutral-400 group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mt-3 pt-3 border-t border-neutral-100">
+                  {isAr ? item.aAr : item.aEn}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Floating Bag Bar when items exist */}
       {totalSeries > 0 && (
         <div className="fixed bottom-6 end-6 z-30">

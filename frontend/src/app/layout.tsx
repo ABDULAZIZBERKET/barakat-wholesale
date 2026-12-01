@@ -3,27 +3,44 @@ import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
 
 const SITE_URL = "https://barakat-wholesale.vercel.app";
+const OG_IMAGE =
+  "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=1200&q=85";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "ملبوسات بركات | Barakat Wholesale — جاكيتات شتوية بالجملة",
+    default: "ملبوسات بركات | Barakat Wholesale — جاكيتات شتوية بالجملة (محير، وسط، ولادي)",
     template: "%s | ملبوسات بركات",
   },
   description:
-    "ملبوسات بركات (Barakat Wholesale) — بيع الجاكيتات الشتوية الفاخرة بالجملة (محير بناتي، محير صبياني، وسط، ولادي) بنظام السارية 16 قطعة مع شحن سريع لجميع الدول.",
+    "ملبوسات بركات (Barakat Wholesale) — الشركة الرائدة في تصنيع وبيع الجاكيتات الشتوية الفاخرة بالجملة (محير بناتي، محير صبياني، وسط بناتي، وسط صبياني، ولادي وب ب) بنظام السارية 16 قطعة مع أسعار مصنع وشحن دولي سريع.",
   keywords: [
     "ملبوسات بركات",
+    "شركة ملبوسات بركات",
     "بركات للألبسة",
+    "بركات للجاكيتات",
+    "بركات جملة",
+    "Barakat",
     "Barakat Wholesale",
     "Barakat Jackets",
+    "Barakat Winter Outerwear",
     "جاكيتات شتوية بالجملة",
+    "بيع جاكيتات بالجملة",
     "جاكيتات أطفال بالجملة",
-    "جاكيتات محير بالجملة",
-    "جاكيتات ولادي شتوي",
-    "جاكيتات بناتي شتوي",
+    "جاكيتات محير بناتي جملة",
+    "جاكيتات محير صبياني جملة",
+    "جاكيتات وسط بناتي",
+    "جاكيتات وسط صبياني",
+    "جاكيتات ولادي شتوي جملة",
+    "جاكيتات بناتي شتوي جملة",
     "ملابس شتوية جملة",
-    "ساريات جاكيتات",
+    "جملة ملابس أطفال شتوي",
+    "مصنع جاكيتات شتوية",
+    "تصدير جاكيتات شتوية",
+    "ساريات جاكيتات 16 قطعة",
+    "wholesale winter jackets",
+    "kids winter jackets wholesale",
+    "wholesale outerwear turkey",
   ],
   alternates: {
     canonical: SITE_URL,
@@ -34,14 +51,23 @@ export const metadata: Metadata = {
     siteName: "ملبوسات بركات | Barakat Wholesale",
     title: "ملبوسات بركات | جاكيتات شتوية فاخرة للبيع بالجملة",
     description:
-      "تشكيلة ملبوسات بركات الشتوية للبيع بالجملة — موديلات عصرية بنظام السارية 16 قطعة مع طلب سريع عبر واتساب وشحن دولي.",
+      "تشكيلة ملبوسات بركات الشتوية للبيع بالجملة — موديلات محير ووسط وولادي بنظام السارية 16 قطعة مع طلب مباشر عبر واتساب وشحن دولي.",
     locale: "ar_AR",
     alternateLocale: ["en_US"],
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "ملبوسات بركات — جاكيتات شتوية بالجملة",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "ملبوسات بركات | Barakat Wholesale",
-    description: "جاكيتات شتوية فاخرة للبيع بالجملة — ساريات 16 قطعة",
+    description: "جاكيتات شتوية فاخرة للبيع بالجملة — ساريات 16 قطعة مع شحن دولي",
+    images: [OG_IMAGE],
   },
   robots: {
     index: true,
@@ -49,6 +75,8 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   manifest: "/manifest.json",
@@ -64,15 +92,70 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
+  const storeJsonLd = {
     "@context": "https://schema.org",
     "@type": "ClothingStore",
     name: "ملبوسات بركات",
-    alternateName: ["Barakat", "Barakat Wholesale", "بركات للألبسة الشتوية"],
+    alternateName: ["Barakat", "Barakat Wholesale", "شركة بركات للألبسة الشتوية", "بركات جاكيتات جملة"],
     url: SITE_URL,
+    image: OG_IMAGE,
     description:
-      "شركة ملبوسات بركات لبيع الجاكيتات الشتوية الفاخرة بالجملة بنظام السارية (16 قطعة) مع شحن دولي.",
+      "شركة ملبوسات بركات لبيع وتصدير الجاكيتات الشتوية الفاخرة بالجملة (محير بناتي، محير صبياني، وسط، ولادي) بنظام السارية 16 قطعة.",
     telephone: "+905368546310",
+    priceRange: "$$",
+    areaServed: [
+      "Turkey",
+      "Saudi Arabia",
+      "Iraq",
+      "Jordan",
+      "United Arab Emirates",
+      "Kuwait",
+      "Qatar",
+      "Egypt",
+      "Syria",
+      "Lebanon",
+      "Libya",
+      "Europe",
+    ],
+  };
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "ما هي ملبوسات بركات وما هي منتجاتها؟",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "ملبوسات بركات (Barakat Wholesale) متخصصة في تصنيع وبيع الجاكيتات الشتوية الفاخرة بالجملة لمختلف الأعمار: محير بناتي، محير صبياني، وسط بناتي، وسط صبياني، وب ب ولادي وبناتي.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "كم عدد القطع في السارية الواحدة لدى ملبوسات بركات؟",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "كل سارية جملة تحتوي على 16 قطعة مرتبة بمقاسات كاملة وألوان متنوعة جاهزة للعرض المباشر في المتاجر.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "ما هي النمر والمقاسات المتوفرة للجاكيتات الشتوية؟",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "تتوفر النمر الكاملة حسب القسم: الولادي (3 - 4 - 5 - 6)، الوسط (7 - 8 - 9 - 10)، والمحير (11 - 12 - 13 - 14).",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "كيف أطلب الجاكيتات بالجملة وهل يتوفر شحن دولي؟",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "اختر الموديلات المطلوبة وحدد عدد الساريات في سلة الجملة ثم اضغط إرسال عبر واتساب، ويتم التواصل فوراً لتأكيد الطلب وترتيب الشحن السريع لجميع الدول.",
+        },
+      },
+    ],
   };
 
   return (
@@ -86,7 +169,11 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(storeJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
       </head>
       <body className="antialiased min-h-screen bg-white text-[#0a0a0a] selection:bg-black selection:text-white">
