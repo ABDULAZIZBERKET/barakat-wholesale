@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Jacket } from "@/lib/types";
 import { useStore } from "@/context/StoreContext";
 import { trackEvent } from "@/lib/api";
+import ProgressiveImage from "@/components/ProgressiveImage";
+import { getOptimizedImageUrl } from "@/lib/imageOptimizer";
 
 interface Props {
   jacket: Jacket | null;
@@ -65,10 +67,12 @@ export default function JacketModal({ jacket, onClose }: Props) {
           {/* Left: High-res Editorial Gallery */}
           <div className="bg-[#f5f4f0] p-4 sm:p-6 flex flex-col gap-3">
             <div className="aspect-[3/4] overflow-hidden bg-neutral-200">
-              <img
+              <ProgressiveImage
+                key={jacket.images?.[activeImg] || jacket.images?.[0]}
                 src={jacket.images?.[activeImg] || jacket.images?.[0] || "https://via.placeholder.com/600"}
                 alt={jacket.nameEn}
-                className="w-full h-full object-cover"
+                width={1100}
+                priority
               />
             </div>
             {jacket.images && jacket.images.length > 1 && (
@@ -81,7 +85,7 @@ export default function JacketModal({ jacket, onClose }: Props) {
                       activeImg === i ? "border-black" : "border-transparent opacity-60 hover:opacity-100"
                     }`}
                   >
-                    <img src={img} alt="" className="w-full h-full object-cover" />
+                    <img src={getOptimizedImageUrl(img, 180)} alt="" loading="lazy" className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>

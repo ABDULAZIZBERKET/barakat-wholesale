@@ -19,6 +19,8 @@ import HeroShowcase from "@/components/HeroShowcase";
 import CartDrawer from "@/components/CartDrawer";
 import JacketCard from "@/components/JacketCard";
 import JacketModal from "@/components/JacketModal";
+import ProgressiveImage from "@/components/ProgressiveImage";
+import { getOptimizedImageUrl } from "@/lib/imageOptimizer";
 import { useStore } from "@/context/StoreContext";
 import { apiFetch, trackEvent } from "@/lib/api";
 import { Category, Jacket } from "@/lib/types";
@@ -77,17 +79,19 @@ export default function StorefrontPage() {
     } catch {}
 
     trackEvent("PageView", undefined, "/");
-    Promise.all([
-      apiFetch<Jacket[]>("/api/jackets"),
-      apiFetch<Category[]>("/api/jackets/categories"),
-    ])
-      .then(([jData, cData]) => {
-        setJackets(jData);
+
+    // Non-blocking independent fetches so categories & jackets appear immediately as each arrives
+    apiFetch<Category[]>("/api/jackets/categories")
+      .then((cData) => {
         setCategories(cData);
-        try {
-          localStorage.setItem("barakat_jackets_cache", JSON.stringify(jData));
-          localStorage.setItem("barakat_cats_cache", JSON.stringify(cData));
-        } catch {}
+        try { localStorage.setItem("barakat_cats_cache", JSON.stringify(cData)); } catch {}
+      })
+      .catch(console.error);
+
+    apiFetch<Jacket[]>("/api/jackets")
+      .then((jData) => {
+        setJackets(jData);
+        try { localStorage.setItem("barakat_jackets_cache", JSON.stringify(jData)); } catch {}
       })
       .catch(console.error)
       .finally(() => setLoading(false));
@@ -241,11 +245,13 @@ export default function StorefrontPage() {
                   onClick={() => handleSelectCategoryCard(cat.slug)}
                   className="group relative aspect-[3/4] overflow-hidden bg-neutral-900 text-white text-start cursor-pointer"
                 >
-                  <img
-                    src={imgUrl}
-                    alt={isAr ? cat.nameAr : cat.nameEn}
-                    className="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-700 ease-out"
-                  />
+                  <div className="w-full h-full opacity-80 group-hover:scale-110 transition-transform duration-700 ease-out">
+                    <ProgressiveImage
+                      src={imgUrl}
+                      alt={isAr ? cat.nameAr : cat.nameEn}
+                      width={650}
+                    />
+                  </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                   <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2">
                     <div>
@@ -300,11 +306,13 @@ export default function StorefrontPage() {
                   className="group relative bg-white overflow-hidden cursor-pointer border border-neutral-200/70 hover:border-black transition-colors"
                 >
                   <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100">
-                    <img
-                      src={jacket.images?.[0] || "https://via.placeholder.com/600"}
-                      alt={jacket.nameEn}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
+                    <div className="w-full h-full group-hover:scale-105 transition-transform duration-700">
+                      <ProgressiveImage
+                        src={jacket.images?.[0] || "https://via.placeholder.com/600"}
+                        alt={jacket.nameEn}
+                        width={600}
+                      />
+                    </div>
                     <div className="absolute top-3 start-3 bg-black text-white text-lg font-black w-10 h-10 flex items-center justify-center">
                       0{i + 1}
                     </div>
@@ -439,7 +447,7 @@ export default function StorefrontPage() {
             <AnimatePresence mode="wait">
               <motion.img
                 key={craftSlides[craftSlideIdx % craftSlides.length]}
-                src={craftSlides[craftSlideIdx % craftSlides.length]}
+                src={getOptimizedImageUrl(craftSlides[craftSlideIdx % craftSlides.length], 1200)}
                 alt="Craftsmanship"
                 initial={{ opacity: 0, scale: 1.08 }}
                 animate={{ opacity: 0.88, scale: 1 }}

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowDownRight, ArrowUpLeft, MessageCircle, ChevronLeft, ChevronRight } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { trackEvent } from "@/lib/api";
+import { getOptimizedImageUrl } from "@/lib/imageOptimizer";
 
 const SLIDES = [
   {
@@ -88,7 +89,7 @@ export default function HeroShowcase() {
             className="absolute inset-0"
           >
             <img
-              src={activeHeroImage}
+              src={getOptimizedImageUrl(activeHeroImage, 1500)}
               alt=""
               className="w-full h-full object-cover animate-ken-burns opacity-65"
             />

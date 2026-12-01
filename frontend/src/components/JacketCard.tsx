@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Jacket } from "@/lib/types";
 import { useStore } from "@/context/StoreContext";
 import { trackEvent } from "@/lib/api";
+import ProgressiveImage from "@/components/ProgressiveImage";
 
 interface Props {
   jacket: Jacket;
@@ -112,18 +113,22 @@ export default function JacketCard({ jacket, onOpenDetail }: Props) {
         className="relative aspect-[3/4] w-full bg-[#f5f4f0] overflow-hidden cursor-pointer"
       >
         {allImages.map((imgUrl, i) => (
-          <img
+          <div
             key={imgUrl + i}
-            src={imgUrl}
-            alt={isAr ? jacket.nameAr : jacket.nameEn}
-            className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out ${
+            className={`absolute inset-0 w-full h-full transition-all duration-700 ease-out ${
               i === activeSlideIdx
                 ? hovered
                   ? "opacity-100 scale-105"
                   : "opacity-100 scale-100"
                 : "opacity-0 scale-100 pointer-events-none"
             }`}
-          />
+          >
+            <ProgressiveImage
+              src={imgUrl}
+              alt={isAr ? jacket.nameAr : jacket.nameEn}
+              width={650}
+            />
+          </div>
         ))}
 
         {/* Minimalist Top Badges */}
