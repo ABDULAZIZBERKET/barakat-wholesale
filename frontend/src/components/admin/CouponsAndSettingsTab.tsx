@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { Tag, Plus, Trash2, Save, KeyRound, Upload, X, Power } from "lucide-react";
+import { Tag, Plus, Trash2, Save, KeyRound, Upload, X, Power, Download, RotateCcw } from "lucide-react";
 import { Coupon, StoreSettings } from "@/lib/types";
 import { useStore } from "@/context/StoreContext";
-import { apiFetch } from "@/lib/api";
+import { API_BASE, apiFetch, getAuthToken } from "@/lib/api";
 import { translateArToEn } from "@/lib/translate";
 
 interface CouponsProps {
@@ -197,6 +197,67 @@ export function SettingsTab() {
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [backingUp, setBackingUp] = useState(false);
+  const [restoring, setRestoring] = useState(false);
+  const backupFileRef = useRef<HTMLInputElement>(null);
+
+  const handleDownloadBackup = async () => {
+    setBackingUp(true);
+    try {
+      const token = getAuthToken();
+      const res = await fetch(`${API_BASE}/api/settings/backup`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      if (!res.ok) throw new Error("Backup download failed");
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `barakat-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(isAr ? "تم تحميل النسخة الاحتياطية الكاملة بنجاح!" : "Full backup downloaded!");
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : "Backup failed");
+    } finally {
+      setBackingUp(false);
+    }
+  };
+
+  const handleRestoreBackup = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    if (
+      !confirm(
+        isAr
+          ? "سيتم استبدال الموديلات والأقسام والإعدادات الحالية بمحتوى ملف النسخة الاحتياطية. هل تريد المتابعة؟"
+          : "This will replace current jackets, categories & settings with the backup file. Continue?"
+      )
+    )
+      return;
+
+    setRestoring(true);
+    try {
+      const text = await files[0].text();
+      const parsed = JSON.parse(text);
+      const res = await apiFetch<{ restoredCategories: number; restoredJackets: number }>(
+        "/api/settings/restore-backup",
+        { method: "POST", body: JSON.stringify(parsed) },
+        true
+      );
+      await refreshSettings();
+      showToast(
+        isAr
+          ? `تمت الاستعادة بنجاح (${res.restoredJackets} موديل و ${res.restoredCategories} أقسام)!`
+          : `Restored ${res.restoredJackets} jackets & ${res.restoredCategories} categories!`
+      );
+      window.location.reload();
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : "Restore failed");
+    } finally {
+      setRestoring(false);
+      if (backupFileRef.current) backupFileRef.current.value = "";
+    }
+  };
 
   const handleUploadLogo = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
@@ -773,11 +834,65 @@ export function SettingsTab() {
         </button>
       </form>
 
-      {/* Password Change */}
-      <form
-        onSubmit={handleChangePassword}
-        className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3.5 h-fit"
-      >
+      {/* Right Column: Password Change + Full Backup & Restore */}
+      <div className="space-y-5 h-fit">
+        {/* 1-Click Full Backup & Restore Card */}
+        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3.5">
+          <h3 className="font-extrabold text-slate-900 flex items-center gap-2">
+            <Download className="w-4 h-4 text-emerald-600" />
+            {isAr ? "النسخ الاحتياطي والاستعادة (Backup)" : "Full Backup & Restore"}
+          </h3>
+          <p className="text-xs text-slate-500 leading-relaxed">
+            {isAr
+              ? "احفظ نسخة احتياطية كاملة (الموديلات، الأسعار، الأقسام، الشعارات، والإعدادات) بملف واحد على جهازك، واستعدها بأي وقت بضغطة زر."
+              : "Download a complete backup of all jackets, categories, logos & settings in one file, and restore anytime."}
+          </p>
+
+          <button
+            type="button"
+            onClick={handleDownloadBackup}
+            disabled={backingUp}
+            className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Download className="w-4 h-4" />
+            {backingUp
+              ? isAr
+                ? "جاري تجهيز النسخة..."
+                : "Exporting..."
+              : isAr
+              ? "تحميل نسخة احتياطية كاملة (JSON)"
+              : "Download Full Backup (JSON)"}
+          </button>
+
+          <input
+            ref={backupFileRef}
+            type="file"
+            accept=".json,application/json"
+            className="hidden"
+            onChange={(e) => handleRestoreBackup(e.target.files)}
+          />
+          <button
+            type="button"
+            onClick={() => backupFileRef.current?.click()}
+            disabled={restoring}
+            className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" />
+            {restoring
+              ? isAr
+                ? "جاري الاستعادة..."
+                : "Restoring..."
+              : isAr
+              ? "استعادة من ملف نسخة احتياطية"
+              : "Restore From Backup File"}
+          </button>
+        </div>
+
+        {/* Password Change */}
+        <form
+          onSubmit={handleChangePassword}
+          className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3.5"
+        >
         <h3 className="font-extrabold text-slate-900 flex items-center gap-2">
           <KeyRound className="w-4 h-4 text-amber-600" />
           {isAr ? "تغيير كلمة مرور لوحة التحكم" : "Change Admin Password"}
@@ -810,6 +925,7 @@ export function SettingsTab() {
           {isAr ? "تحديث كلمة المرور" : "Update Password"}
         </button>
       </form>
+      </div>
     </div>
   );
 }
