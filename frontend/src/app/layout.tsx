@@ -3,8 +3,7 @@ import "./globals.css";
 import { StoreProvider } from "@/context/StoreContext";
 
 const SITE_URL = "https://barakat-wholesale.vercel.app";
-const OG_IMAGE =
-  "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=1200&q=85";
+const OG_IMAGE = `${SITE_URL}/opengraph-image`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

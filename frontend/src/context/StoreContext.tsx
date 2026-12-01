@@ -74,12 +74,21 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     try {
       const data = await apiFetch<StoreSettings>("/api/settings");
       setSettings(data);
+      if (typeof window !== "undefined") {
+        localStorage.setItem("barakat_settings_cache", JSON.stringify(data));
+      }
     } catch {
-      // keep defaults if API not yet reachable
+      // keep cached/default settings if API is waking up
     }
   }, []);
 
   useEffect(() => {
+    const savedSettings = localStorage.getItem("barakat_settings_cache");
+    if (savedSettings) {
+      try {
+        setSettings((prev) => ({ ...prev, ...JSON.parse(savedSettings) }));
+      } catch {}
+    }
     const savedLang = localStorage.getItem("barakat_lang") as Lang | null;
     if (savedLang === "ar" || savedLang === "en") {
       setLangState(savedLang);

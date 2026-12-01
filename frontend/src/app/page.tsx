@@ -65,6 +65,17 @@ export default function StorefrontPage() {
   }, [craftSlides.length]);
 
   useEffect(() => {
+    // Load instant local cache first (0ms render, zero eye-straining flash!)
+    try {
+      const cachedJ = localStorage.getItem("barakat_jackets_cache");
+      const cachedC = localStorage.getItem("barakat_cats_cache");
+      if (cachedJ && cachedC) {
+        setJackets(JSON.parse(cachedJ));
+        setCategories(JSON.parse(cachedC));
+        setLoading(false);
+      }
+    } catch {}
+
     trackEvent("PageView", undefined, "/");
     Promise.all([
       apiFetch<Jacket[]>("/api/jackets"),
@@ -73,6 +84,10 @@ export default function StorefrontPage() {
       .then(([jData, cData]) => {
         setJackets(jData);
         setCategories(cData);
+        try {
+          localStorage.setItem("barakat_jackets_cache", JSON.stringify(jData));
+          localStorage.setItem("barakat_cats_cache", JSON.stringify(cData));
+        } catch {}
       })
       .catch(console.error)
       .finally(() => setLoading(false));
@@ -379,12 +394,24 @@ export default function StorefrontPage() {
           </div>
         </div>
 
-        {/* Product Grid */}
+        {/* Product Grid with Calm Luxury Loading State */}
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-              <div key={n} className="aspect-[3/4] bg-neutral-100 animate-pulse" />
-            ))}
+          <div className="space-y-8 py-6">
+            <div className="flex flex-col items-center justify-center gap-3 py-6">
+              <div className="w-8 h-8 rounded-full border-2 border-neutral-200 border-t-black animate-spin" />
+              <p className="text-xs font-bold tracking-[0.2em] uppercase text-neutral-500">
+                {isAr ? "جاري تجهيز تشكيلة ملبوسات بركات..." : "LOADING BARAKAT COLLECTION..."}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+              {[1, 2, 3, 4].map((n) => (
+                <div key={n} className="space-y-3">
+                  <div className="aspect-[3/4] bg-gradient-to-br from-[#f5f4f0] to-[#eceae4] rounded-sm" />
+                  <div className="h-3 w-2/3 bg-[#f0eee9] rounded" />
+                  <div className="h-3 w-1/3 bg-[#f5f4f0] rounded" />
+                </div>
+              ))}
+            </div>
           </div>
         ) : filteredJackets.length === 0 ? (
           <div className="text-center py-24 bg-[#f5f4f0]">
