@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: barakat-api
+    restart: unless-stopped
+    ports:
+      - "5050:5050"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ALLOWED_ORIGINS=http://localhost:3000,https://your-domain.com
+      - Jwt__Key=CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_KEY_FOR_PRODUCTION
+    volumes:
+      - barakat_data:/app/wwwroot/uploads
+      - ./backend/barakat.db:/app/barakat.db
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - NEXT_PUBLIC_API_URL=http://localhost:5050
+    container_name: barakat-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  barakat_data:

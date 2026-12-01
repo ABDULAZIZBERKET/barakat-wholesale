@@ -1,0 +1,18 @@
+{
+  "name": "ملبوسات بركات | Barakat Wholesale",
+  "short_name": "بركات",
+  "description": "تشكيلة الجاكيتات الشتوية الفاخرة للبيع بالجملة — ساريات 16 قطعة",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

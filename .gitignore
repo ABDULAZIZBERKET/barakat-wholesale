@@ -1,0 +1,14 @@
+# .NET & Visual Studio
+.vs/
+backend/.vs/
+backend/bin/
+backend/obj/
+backend/barakat.db
+backend/barakat.db-*
+backend/wwwroot/uploads/
+
+# Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
