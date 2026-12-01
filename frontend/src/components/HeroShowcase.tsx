@@ -8,8 +8,8 @@ import { trackEvent } from "@/lib/api";
 
 const SLIDES = [
   {
-    image:
-      "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=2000&q=85",
+    fallbackImage:
+      "https://res.cloudinary.com/otnik0ec/image/upload/v1796136299/barakat-wholesale/m8cmtajzfkjd4oubx4jc.png",
     tagAr: "تشكيلة شتاء 2026 • الجملة الفاخرة",
     tagEn: "WINTER 2026 CAMPAIGN • WHOLESALE",
     titleAr: "أناقة الشتاء بمعايير عالمية",
@@ -18,24 +18,14 @@ const SLIDES = [
     subEn: "Architectural winter silhouettes crafted with thermal insulation — ready 16-piece series for global wholesale.",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1539533113208-f6df8cc8b543?auto=format&fit=crop&w=2000&q=85",
+    fallbackImage:
+      "https://res.cloudinary.com/otnik0ec/image/upload/v1796136302/barakat-wholesale/fvxkvytxyjllskp8tqh4.jpg",
     tagAr: "مباشرة من المصنع إلى متجرك",
     tagEn: "DIRECT FROM FACTORY TO BOUTIQUE",
     titleAr: "ساريات متكاملة بجميع الألوان",
     titleEn: "COMPLETE ASSORTED SERIES",
     subAr: "كل سارية تضم 16 قطعة مقسمة بعناية على المقاسات والألوان الأكثر مبيعاً في الأسواق",
     subEn: "Every series delivers 16 perfectly assorted pieces across bestselling winter shades and sizes.",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=2000&q=85",
-    tagAr: "إصدار حصري للتجار",
-    tagEn: "EXCLUSIVE WHOLESALE DROP",
-    titleAr: "جودة تصنع الفارق في مبيعاتك",
-    titleEn: "CRAFTED TO SELL OUT FAST",
-    subAr: "اختر موديلاتك بكل سهولة، حدد عدد الساريات، وأرسل طلبك المنظم عبر واتساب بضغطة زر",
-    subEn: "Curate your wholesale order in seconds and send your structured manifest directly via WhatsApp.",
   },
 ];
 
@@ -51,7 +41,14 @@ export default function HeroShowcase() {
     return () => clearInterval(timer);
   }, []);
 
-  const current = SLIDES[index];
+  const current = SLIDES[index % SLIDES.length];
+  let uploadedHeroImages: string[] = [];
+  try {
+    const parsed = JSON.parse(settings.craftsmanshipImagesJson || "[]");
+    if (Array.isArray(parsed) && parsed.length > 0) uploadedHeroImages = parsed;
+  } catch {}
+  const activeHeroImage =
+    uploadedHeroImages[index % uploadedHeroImages.length] || current.fallbackImage;
   const cleanPhone = settings.whatsAppNumber.replace(/\D/g, "");
   const directWaUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
     isAr
@@ -91,7 +88,7 @@ export default function HeroShowcase() {
             className="absolute inset-0"
           >
             <img
-              src={current.image}
+              src={activeHeroImage}
               alt=""
               className="w-full h-full object-cover animate-ken-burns opacity-65"
             />

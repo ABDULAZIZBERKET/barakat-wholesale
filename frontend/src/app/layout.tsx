@@ -80,6 +80,10 @@ export const metadata: Metadata = {
     },
   },
   manifest: "/manifest.json",
+  icons: {
+    icon: "https://res.cloudinary.com/otnik0ec/image/upload/v1796136296/barakat-wholesale/joqtvrsohbgs2r0usxlc.png",
+    apple: "https://res.cloudinary.com/otnik0ec/image/upload/v1796136295/barakat-wholesale/pkdg7wcp2bocqxmdv1j1.png",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
