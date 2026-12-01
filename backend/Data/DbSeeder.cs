@@ -22,6 +22,9 @@ public static class DbSeeder
             try { await db.Database.ExecuteSqlRawAsync("ALTER TABLE AnalyticsEvents ADD COLUMN IpAddress TEXT NOT NULL DEFAULT '';"); } catch { }
             try { await db.Database.ExecuteSqlRawAsync("ALTER TABLE AnalyticsEvents ADD COLUMN Referrer TEXT NOT NULL DEFAULT '';"); } catch { }
             try { await db.Database.ExecuteSqlRawAsync("ALTER TABLE Categories ADD COLUMN DefaultSizes TEXT NOT NULL DEFAULT '46 - 48 - 50 - 52 - 54';"); } catch { }
+            try { await db.Database.ExecuteSqlRawAsync("ALTER TABLE StoreSettings ADD COLUMN IsMaintenanceMode INTEGER NOT NULL DEFAULT 0;"); } catch { }
+            try { await db.Database.ExecuteSqlRawAsync("ALTER TABLE StoreSettings ADD COLUMN MaintenanceMessageAr TEXT NOT NULL DEFAULT 'الموقع حالياً تحت التحديث والتطوير — سوف نعود بأقرب وقت ممكن';"); } catch { }
+            try { await db.Database.ExecuteSqlRawAsync("ALTER TABLE StoreSettings ADD COLUMN MaintenanceMessageEn TEXT NOT NULL DEFAULT 'Our website is currently under maintenance — we will be back shortly';"); } catch { }
             // Sync any existing jackets that have empty or old default sizes to their category's real DefaultSizes
             try
             {
@@ -33,6 +36,13 @@ public static class DbSeeder
                 ");
             }
             catch { }
+        }
+        else
+        {
+            // Safe schema upgrade for existing PostgreSQL (Neon) databases
+            try { await db.Database.ExecuteSqlRawAsync(@"ALTER TABLE ""StoreSettings"" ADD COLUMN IF NOT EXISTS ""IsMaintenanceMode"" boolean NOT NULL DEFAULT false;"); } catch { }
+            try { await db.Database.ExecuteSqlRawAsync(@"ALTER TABLE ""StoreSettings"" ADD COLUMN IF NOT EXISTS ""MaintenanceMessageAr"" character varying(400) NOT NULL DEFAULT 'الموقع حالياً تحت التحديث والتطوير — سوف نعود بأقرب وقت ممكن';"); } catch { }
+            try { await db.Database.ExecuteSqlRawAsync(@"ALTER TABLE ""StoreSettings"" ADD COLUMN IF NOT EXISTS ""MaintenanceMessageEn"" character varying(400) NOT NULL DEFAULT 'Our website is currently under maintenance — we will be back shortly';"); } catch { }
         }
 
         // 1. Admin User

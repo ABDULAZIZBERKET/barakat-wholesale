@@ -74,6 +74,9 @@ export interface StoreSettings {
   whatsAppChannelUrl: string;
   craftsmanshipImageUrl: string;
   craftsmanshipImagesJson?: string;
+  isMaintenanceMode?: boolean;
+  maintenanceMessageAr?: string;
+  maintenanceMessageEn?: string;
 }
 
 export interface CartItem {

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import { Tag, Plus, Trash2, Save, KeyRound, Upload, X } from "lucide-react";
+import { Tag, Plus, Trash2, Save, KeyRound, Upload, X, Power } from "lucide-react";
 import { Coupon, StoreSettings } from "@/lib/types";
 import { useStore } from "@/context/StoreContext";
 import { apiFetch } from "@/lib/api";
@@ -282,6 +282,32 @@ export function SettingsTab() {
     }));
   };
 
+  const [togglingMaintenance, setTogglingMaintenance] = useState(false);
+
+  const handleToggleMaintenanceNow = async () => {
+    setTogglingMaintenance(true);
+    try {
+      const nextVal = !form.isMaintenanceMode;
+      const updatedPayload = { ...form, isMaintenanceMode: nextVal };
+      await apiFetch("/api/settings", { method: "PUT", body: JSON.stringify(updatedPayload) }, true);
+      setForm(updatedPayload);
+      await refreshSettings();
+      showToast(
+        nextVal
+          ? isAr
+            ? "تم تفعيل وضع التحديث — الزوار يرون الآن صفحة الصيانة"
+            : "Maintenance Mode ON — visitors see the maintenance page"
+          : isAr
+          ? "تم إعادة فتح المتجر للزوار بنجاح!"
+          : "Storefront is LIVE again!"
+      );
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : "Failed to toggle maintenance mode");
+    } finally {
+      setTogglingMaintenance(false);
+    }
+  };
+
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
@@ -321,6 +347,96 @@ export function SettingsTab() {
         <h3 className="font-extrabold text-base text-slate-900">
           {isAr ? "إعدادات المتجر والشعار والتواصل" : "Store, Brand Logo & WhatsApp Settings"}
         </h3>
+
+        {/* 1-Click Maintenance Mode Control Card */}
+        <div
+          className={`p-4 rounded-2xl border-2 transition space-y-3 ${
+            form.isMaintenanceMode
+              ? "bg-rose-50 border-rose-400"
+              : "bg-emerald-50/60 border-emerald-200"
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div
+                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                  form.isMaintenanceMode ? "bg-rose-600 text-white" : "bg-emerald-600 text-white"
+                }`}
+              >
+                <Power className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="font-extrabold text-sm text-slate-950">
+                  {form.isMaintenanceMode
+                    ? isAr
+                      ? "الموقع معطّل حالياً (وضع التحديث والصيانة مفعّل)"
+                      : "Site is Currently PAUSED (Maintenance Mode ON)"
+                    : isAr
+                    ? "الموقع يعمل ومفتوح للزوار"
+                    : "Storefront is LIVE & Open"}
+                </div>
+                <div className="text-xs text-slate-600">
+                  {isAr
+                    ? "عطّل المتجر بضغطة زر أثناء تعديل الأسعار أو إضافة موديلات جديدة، بينما تبقى لوحة التحكم شغّالة لك"
+                    : "Pause the storefront in 1 click while updating models or prices; Admin Dashboard stays active"}
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              disabled={togglingMaintenance}
+              onClick={handleToggleMaintenanceNow}
+              className={`px-5 py-2.5 rounded-xl font-extrabold text-xs flex items-center gap-2 shadow cursor-pointer transition ${
+                form.isMaintenanceMode
+                  ? "bg-emerald-600 hover:bg-emerald-500 text-white"
+                  : "bg-rose-600 hover:bg-rose-500 text-white"
+              }`}
+            >
+              <Power className="w-4 h-4" />
+              {togglingMaintenance
+                ? isAr
+                  ? "جاري التبديل..."
+                  : "Switching..."
+                : form.isMaintenanceMode
+                ? isAr
+                  ? "إعادة تشغيل الموقع الآن"
+                  : "Re-Open Site Now"
+                : isAr
+                ? "تعطيل الموقع (وضع التحديث)"
+                : "Enable Maintenance Mode"}
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div>
+              <label className="text-[11px] font-bold text-slate-600">
+                {isAr ? "رسالة صفحة التحديث (عربي - يُترجم تلقائياً)" : "Maintenance Message (AR)"}
+              </label>
+              <input
+                value={form.maintenanceMessageAr || ""}
+                onChange={(e) => setForm({ ...form, maintenanceMessageAr: e.target.value })}
+                onBlur={async (e) => {
+                  if (e.target.value.trim()) {
+                    const en = await translateArToEn(e.target.value);
+                    setForm((prev) => ({ ...prev, maintenanceMessageEn: en }));
+                  }
+                }}
+                className="w-full mt-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs"
+              />
+            </div>
+            <div>
+              <label className="text-[11px] font-bold text-slate-600">
+                {isAr ? "رسالة صفحة التحديث (إنجليزي)" : "Maintenance Message (EN)"}
+              </label>
+              <input
+                value={form.maintenanceMessageEn || ""}
+                onChange={(e) => setForm({ ...form, maintenanceMessageEn: e.target.value })}
+                className="w-full mt-1 px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs"
+              />
+            </div>
+          </div>
+        </div>
 
         {/* Dual Brand Logo Uploaders (Light for Dark BG + Dark for White BG) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">

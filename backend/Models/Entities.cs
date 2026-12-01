@@ -275,5 +275,10 @@ public class StoreSettings
     [MaxLength(500)]
     public string CraftsmanshipImageUrl { get; set; } = "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=1400&q=85";
     public string CraftsmanshipImagesJson { get; set; } = "[]";
+    public bool IsMaintenanceMode { get; set; } = false;
+    [MaxLength(400)]
+    public string MaintenanceMessageAr { get; set; } = "الموقع حالياً تحت التحديث والتطوير — سوف نعود بأقرب وقت ممكن";
+    [MaxLength(400)]
+    public string MaintenanceMessageEn { get; set; } = "Our website is currently under maintenance — we will be back shortly";
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 }

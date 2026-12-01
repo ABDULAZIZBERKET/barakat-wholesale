@@ -62,6 +62,13 @@ public class SettingsController : ControllerBase
         settings.WhatsAppChannelUrl = updated.WhatsAppChannelUrl ?? "";
         settings.CraftsmanshipImageUrl = updated.CraftsmanshipImageUrl ?? "";
         settings.CraftsmanshipImagesJson = string.IsNullOrWhiteSpace(updated.CraftsmanshipImagesJson) ? "[]" : updated.CraftsmanshipImagesJson;
+        settings.IsMaintenanceMode = updated.IsMaintenanceMode;
+        settings.MaintenanceMessageAr = string.IsNullOrWhiteSpace(updated.MaintenanceMessageAr)
+            ? "الموقع حالياً تحت التحديث والتطوير — سوف نعود بأقرب وقت ممكن"
+            : updated.MaintenanceMessageAr;
+        settings.MaintenanceMessageEn = string.IsNullOrWhiteSpace(updated.MaintenanceMessageEn)
+            ? "Our website is currently under maintenance — we will be back shortly"
+            : updated.MaintenanceMessageEn;
         settings.UpdatedAt = DateTime.UtcNow;
 
         await _db.SaveChangesAsync();

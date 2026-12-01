@@ -123,6 +123,62 @@ export default function StorefrontPage() {
       : `Hello ${settings.brandNameEn}, I would like to discuss wholesale orders.`
   )}`;
 
+  // Luxury Fullscreen Maintenance / Under Update Page when paused from Admin Dashboard
+  if (settings.isMaintenanceMode) {
+    return (
+      <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_65%)] pointer-events-none" />
+        <div className="relative z-10 max-w-xl w-full space-y-8">
+          <div className="flex justify-center">
+            {settings.logoUrl ? (
+              <img
+                src={settings.logoUrl}
+                alt={isAr ? settings.brandNameAr : settings.brandNameEn}
+                className="h-20 sm:h-24 max-w-[260px] object-contain"
+              />
+            ) : (
+              <div className="text-3xl sm:text-4xl font-black tracking-[0.25em] uppercase">
+                {isAr ? settings.brandNameAr : settings.brandNameEn}
+              </div>
+            )}
+          </div>
+
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/20 bg-white/5 text-xs font-bold tracking-[0.2em] uppercase text-white/80">
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+            <span>{isAr ? "الموقع تحت التحديث" : "UNDER MAINTENANCE"}</span>
+          </div>
+
+          <div className="space-y-3">
+            <h1 className="text-3xl sm:text-5xl font-black leading-tight">
+              {isAr ? "نجهّز لكم الأفضل الآن" : "WE'LL BE BACK SOON"}
+            </h1>
+            <p className="text-sm sm:text-base text-white/70 leading-relaxed max-w-md mx-auto">
+              {isAr
+                ? settings.maintenanceMessageAr || "الموقع حالياً تحت التحديث والتطوير — سوف نعود بأقرب وقت ممكن"
+                : settings.maintenanceMessageEn || "Our website is currently under maintenance — we will be back shortly"}
+            </p>
+          </div>
+
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href={directWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-7 py-3.5 rounded-full bg-white text-black hover:bg-neutral-200 font-extrabold text-xs tracking-wider uppercase flex items-center gap-2 transition"
+            >
+              <MessageCircle className="w-4 h-4" />
+              {isAr ? "تواصل معنا عبر واتساب الآن" : "CONTACT US ON WHATSAPP"}
+            </a>
+          </div>
+
+          <div className="pt-8 border-t border-white/10 text-[11px] tracking-widest uppercase text-white/40">
+            © {new Date().getFullYear()} {settings.brandNameAr} ({settings.brandNameEn})
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#0a0a0a]">
       <Navbar />

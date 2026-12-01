@@ -51,6 +51,9 @@ const defaultSettings: StoreSettings = {
   craftsmanshipImageUrl:
     "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=1400&q=85",
   craftsmanshipImagesJson: "[]",
+  isMaintenanceMode: false,
+  maintenanceMessageAr: "الموقع حالياً تحت التحديث والتطوير — سوف نعود بأقرب وقت ممكن",
+  maintenanceMessageEn: "Our website is currently under maintenance — we will be back shortly",
 };
 
 const StoreContext = createContext<StoreContextType | null>(null);
