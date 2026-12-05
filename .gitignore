@@ -6,9 +6,18 @@ backend/obj/
 backend/barakat.db
 backend/barakat.db-*
 backend/wwwroot/uploads/
+*.csproj.user
+*.user
+*.suo
 
-# Next.js
+# Next.js & TypeScript
 frontend/node_modules/
 frontend/.next/
 frontend/out/
 frontend/.env.local
+frontend/tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db

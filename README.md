@@ -1,15 +1,27 @@
 # Barakat Wholesale | B2B E-Commerce Platform & Admin Dashboard
 
+[![CI](https://github.com/ABDULAZIZBERKET/barakat-wholesale/actions/workflows/ci.yml/badge.svg)](https://github.com/ABDULAZIZBERKET/barakat-wholesale/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-barakat--wholesale.vercel.app-000000?logo=vercel&logoColor=white)](https://barakat-wholesale.vercel.app/)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![.NET 9](https://img.shields.io/badge/.NET-9.0%20Web%20API-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![Docker](https://img.shields.io/badge/Docker-Compose%20Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 A production **Full-Stack B2B Wholesale E-Commerce Platform** built for wholesale winter jacket distribution using a **16-piece series (Sariya / السارية)** ordering model, paired with a real-time **Admin Dashboard** for sales analytics, inventory control, coupons, and order fulfillment.
 
 **Live Storefront:** [https://barakat-wholesale.vercel.app/](https://barakat-wholesale.vercel.app/)
+
+---
+
+## Live Preview
+
+### Arabic Storefront Hero (RTL)
+![Barakat Wholesale Storefront Hero](docs/screenshots/storefront-hero.png)
+
+### English B2B Wholesale Catalog (LTR — 16-Piece Series Ordering & Filters)
+![Barakat Wholesale English Catalog](docs/screenshots/storefront-catalog.png)
 
 ---
 
